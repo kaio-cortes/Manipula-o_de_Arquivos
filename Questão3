@@ -1,0 +1,12 @@
+nome_do_arquivo = 'meu_arquivo.txt'
+
+try:
+    with open(nome_do_arquivo, 'r', encoding='utf-8') as arquivo:
+        lista_de_linhas = [linha.strip() for linha in arquivo]
+
+    print(lista_de_linhas)
+
+except FileNotFoundError:
+    print("Erro: Arquivo não encontrado.")
+except PermissionError:
+    print("Erro: Sem permissão para ler o arquivo.")
